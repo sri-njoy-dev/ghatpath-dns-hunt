@@ -75,6 +75,7 @@ def parse_depot_line(line: str) -> Optional[dict]:
         }
     except (ValueError, KeyError, IndexError):
         return None
+        
 def read_log(path, parser: Callable[[str], Optional[dict]]) -> tuple[list[dict], int]:
     """Read a whole log with the given parser. Returns (records, number_of_damaged_lines)."""
     records, damaged = [], 0
@@ -131,7 +132,7 @@ class Leases:
                 e = datetime.strptime(r["lease_end_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
                 self.leases.setdefault(r["ip"], []).append((s, e, r["hostname"]))
 
-       def host_at(self, ip: str, ts: datetime) -> Optional[str]:
+    def host_at(self, ip: str, ts: datetime) -> Optional[str]:
         """Return the hostname that held `ip` at time `ts`, or None."""
         if ip in self.static:
             return self.static[ip]
