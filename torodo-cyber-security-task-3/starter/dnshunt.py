@@ -47,16 +47,34 @@ def parse_hq_line(line: str) -> Optional[dict]:
 
 
 def parse_depot_line(line: str) -> Optional[dict]:
-    """Parse one line of logs/dns-depots.log.gz. Returns None for a damaged line.
-
-    TODO:
-    - The timestamp has no time zone. Read LOG-FORMATS.md and attach the right one,
-      so that the returned "ts" is timezone-aware and compares correctly with HQ records.
-    - Fields after the timestamp are key=value pairs.
-    - The answers are not logged: use "answers": [] and add "ancount": <int>.
-    - A line with a missing or empty field is damaged: return None.
-    """
-    raise NotImplementedError("parse_depot_line")
+    """Parse one line of logs/dns-depots.log.gz."""
+    try:
+        parts = line.strip().split()
+        if len(parts) < 2:
+            return None
+        ts_str = parts[0] + " " + parts[1]
+        ts = datetime.strptime(ts_str, "%Y-%m-%d %H:%M:%S.%f").replace(tzinfo=IST)
+        fields = {}
+        for p in parts[2:]:
+            if "=" in p:
+                k, v = p.split("=", 1)
+                fields[k] = v
+        required = ["client", "qtype", "qname", "rcode", "ancount", "resp_len"]
+        if any(k not in fields or fields[k] == "" for k in required):
+            return None
+        return {
+            "ts": ts,
+            "client": fields["client"],
+            "qname": fields["qname"],
+            "qtype": fields["qtype"],
+            "rcode": fields["rcode"],
+            "answers": [],
+            "ancount": int(fields["ancount"]),
+            "resp_len": int(fields["resp_len"]),
+            "source": "depot",
+        }
+    except (ValueError, KeyError, IndexError):
+        return None
 
 
 def read_log(path, parser: Callable[[str], Optional[dict]]) -> tuple[list[dict], int]:
@@ -76,12 +94,8 @@ def read_log(path, parser: Callable[[str], Optional[dict]]) -> tuple[list[dict],
 
 
 def normalise_qname(qname: str) -> str:
-    """TODO: return the name in the form you will use for counting.
-
-    DNS names are not case-sensitive, and a trailing dot means the same name.
-    'Api.Ghatpath.Example.' and 'api.ghatpath.example' must give the same result.
-    """
-    raise NotImplementedError("normalise_qname")
+    """Return the name lowercased and without trailing dot."""
+    return qname.rstrip(".").lower()
 
 
 def registered_domain(qname: str) -> str:
@@ -119,11 +133,11 @@ class Leases:
                 e = datetime.strptime(r["lease_end_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
                 self.leases.setdefault(r["ip"], []).append((s, e, r["hostname"]))
 
-    def host_at(self, ip: str, ts: datetime) -> Optional[str]:
-        """TODO: return the hostname that held `ip` at time `ts`, or None.
-
-        - Fixed addresses (servers, printers, kiosks, CCTV recorders) come from assets.csv.
-        - Other addresses: find the lease interval with start <= ts < end.
-        - `ts` is timezone-aware; the lease times are UTC.
-        """
-        raise NotImplementedError("Leases.host_at")
+        def host_at(self, ip: str, ts: datetime) -> Optional[str]:
+        """Return the hostname that held `ip` at time `ts`, or None."""
+        if ip in self.static:
+            return self.static[ip]
+        for start, end, hostname in self.leases.get(ip, []):
+            if start <= ts < end:
+                return hostname
+        return None
