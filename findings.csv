@@ -1,0 +1,13 @@
+finding_id,hypothesis,verdict,hostname,domain,first_seen_ist,last_seen_ist,query_count,key_metric,evidence
+H-01,H1,malicious,BGM-CTR-02,cdn-mirror-sync.example,2026-11-17 14:25:07,2026-11-22 23:59:12,1562,median_gap_s=297.1,"Queries every ~5 minutes continuously across day and night (regularity 1.0); unusual domain not in known services."
+H-02,H1,benign,*-KSK-01,ghatpath.example,2026-11-16 05:00:00,2026-11-22 23:30:00,1554,median_gap_s=300.0,"Ticket kiosks send heartbeat every 5 minutes (05:00-23:30 IST); expected per known_services.csv and CHG-2026-109."
+H-03,H1,benign,*-PRN-01,gcl.internal,2026-11-16 00:00:00,2026-11-22 23:59:59,672,median_gap_s=900.0,"Printers look up wpad.gcl.internal every 15 minutes and get NXDOMAIN; known misconfiguration INC-2291."
+H-04,H1,benign,*-NVR-01,camvault.example,2026-11-16 00:00:00,2026-11-22 23:59:59,364,median_gap_s=1800.0,"CCTV recorders check in with camvault.example every 30 minutes; expected per known_services.csv."
+H-05,H2,malicious,HQ-LT-ACC07,ajckcztlprcarl.example,2026-11-19 10:02:03,2026-11-19 16:21:39,1638,nx_names_per_burst=23,"Repeated bursts of 23 random NXDOMAIN names every ~20 minutes; one name resolved per burst (e.g. www.jobsbatmya360.example at 10:02:18)."
+H-06,H2,benign,ALL,gcl.internal,2026-11-16 00:00:00,2026-11-22 23:59:59,672,nx_names_per_burst=1,"Printer wpad.gcl.internal NXDOMAIN lookups are known misconfiguration INC-2291."
+H-07,H3,malicious,HQ-SRV-RPT01,cloudsync-backup.example,2026-11-21 01:11:41,2026-11-21 02:35:17,1063,bytes_decoded=219719,"1062 TXT queries with very long high-entropy subnames (avg len 150.7, entropy 4.84) in a 84-minute window."
+H-08,H3,benign,ALL,avshield.example,2026-11-16 00:00:00,2026-11-22 23:59:59,239,avg_label_len=32.0,"File-reputation TXT lookups of 32-character hex hash expected per known_services.csv."
+H-09,H3,benign,ALL,fastcdn.example,2026-11-16 00:00:00,2026-11-22 23:59:59,258,avg_label_len=8.0,"8-character hex image CDN subdomains expected per known_services.csv."
+H-10,H4,malicious,HQ-LT-ACC07,invoice-viewer-pro.example,2026-11-19 09:58:14,2026-11-19 09:58:14,2,devices_seen=1,"Single-device visit to look-alike invoice domain just 4 minutes before DGA burst and threat-list contact."
+H-11,H4,benign,ALL,gaonportal.example,2026-11-16 00:00:00,2026-11-22 23:59:59,2000,devices_seen=15,"Popular employee portal visited by many devices across sites."
+H-12,H4,benign,ALL,sahyapay.example,2026-11-18 11:00:00,2026-11-22 23:59:59,744,devices_seen=4,"New online payment partner live per CHG-2026-118."

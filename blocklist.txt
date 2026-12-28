@@ -1,0 +1,25 @@
+# Malicious domains to block at both resolvers
+cdn-mirror-sync.example
+cloudsync-backup.example
+invoice-viewer-pro.example
+jobsbatmya360.example
+
+# DGA domains seen on 19 Nov 2026
+ajckcztlprcarl.example
+amflqgxgsaafsj.example
+anxmcvfhdbvqrbr.example
+azjssjtutnnhczn.example
+bzd4oepvbncride.example
+ddloenjzhfiozs.example
+devaqdmilce.example
+doqswhjgwrot.example
+dtblqdjhinw.example
+eaiaxblhltio.example
+ebrltdsvsrzpp.example
+ekcuq9lerjbjpgdz.example
+ersultbazar.example
+eshcsfjjfpnhpt.example
+esomujhckdgitea.example
+ppivcpzfwlmto.example
+mugqkql1sziau.example
+vxecauqwrzert.example
