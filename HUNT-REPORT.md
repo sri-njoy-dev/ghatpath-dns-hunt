@@ -1,9 +1,5 @@
 
----
 
-### 4. Clean `HUNT-REPORT.md`
-
-```markdown
 # Task 3: Threat Hunt in DNS Logs — Ghatpath Coach Lines (16–22 Nov 2026)
 
 ## Summary
